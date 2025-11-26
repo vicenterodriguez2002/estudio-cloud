@@ -1,0 +1,14 @@
+<h1>Empleados</h1>
+<ul id="lista"></ul>
+
+<script>
+fetch('/empleados')
+  .then(r => r.json())
+  .then(data => {
+     data.forEach(e => {
+        const li = document.createElement("li");
+        li.textContent = `${e.nombre} - ${e.cargo}`;
+        document.getElementById("lista").appendChild(li);
+     });
+  });
+</script>
